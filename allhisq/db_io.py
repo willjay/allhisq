@@ -314,7 +314,7 @@ def get_form_factor_data(form_factor_id, engines, apply_alias=True, sanitize=Tru
         key = name_map[basename] if apply_alias else basename
         try:
             data[key] = hdf5_cache.get_correlator(engines[ens_id], basename)
-        except ValueError as err:
+        except (ValueError, KeyError) as err:
             LOGGER.warning("WARNING: Unable to load %s", key)
     if sanitize:
         data, nan_rows = sanitize_data(data)
