@@ -41,7 +41,7 @@ def connection_scope(engine):
 def make_engine(settings, echo=False, driver='psycopg2'):
     if driver == 'psycopg2':
         url = 'postgresql+psycopg2://{user}:{password}@{host}:{port}/{database}'
-        if settings['database'] not in ('fermilab_milc_prd', 'atlytle_dev', 'atlytle_prd', 'atlytle'):
+        if settings['database'] not in ('wjay', 'fermilab_milc_prd', 'atlytle_dev', 'atlytle_prd', 'atlytle'):
             raise ValueError("Invalid database")
     elif driver == 'sqlite3':
         # unix/mac seems to need 3, 4, or 5 leading slashes in total

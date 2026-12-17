@@ -1,0 +1,30 @@
+-- name: teardown#
+-- Drops all the tables and view from the database
+DROP VIEW IF EXISTS hadron_masses;
+DROP MATERIALIZED VIEW IF EXISTS ds_meson;
+DROP MATERIALIZED VIEW IF EXISTS d_meson;
+DROP MATERIALIZED VIEW IF EXISTS kaon;
+DROP MATERIALIZED VIEW IF EXISTS pion;
+DROP TABLE IF EXISTS result_form_factor_bootstrap;
+DROP TABLE IF EXISTS bootstrap;
+DROP TABLE IF EXISTS result_form_factor;
+DROP TABLE IF EXISTS campaign_results_two_point;
+DROP MATERIALIZED VIEW IF EXISTS three_point_materialized;
+DROP MATERIALIZED VIEW IF EXISTS two_point_materialized;
+DROP TABLE IF EXISTS sign_form_factor;
+DROP TABLE IF EXISTS bootstrap;
+DROP TABLE IF EXISTS meson_name;
+DROP TABLE IF EXISTS transition_name;
+DROP TABLE IF EXISTS strong_coupling;
+DROP VIEW IF EXISTS alias_two_point;
+DROP VIEW IF EXISTS two_point;
+DROP VIEW IF EXISTS alias_form_factor;
+DROP TABLE IF EXISTS alias_quark_mass;
+DROP TABLE IF EXISTS lattice_spacing;
+DROP TABLE IF EXISTS meta_data_sequential;
+DROP TABLE IF EXISTS meta_data_correlator;
+DROP TABLE IF EXISTS external_database;
+DROP TABLE IF EXISTS junction_form_factor;
+DROP TABLE IF EXISTS form_factor;
+DROP TABLE IF EXISTS correlator_n_point;
+DROP TABLE IF EXISTS ensemble;

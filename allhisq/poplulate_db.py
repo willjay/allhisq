@@ -12,24 +12,24 @@ from db_tools import SQLWrapper
 from conventions import quark_masses
 from conventions import form_factor_signs
 import utils
+from db_settings import DATABASE as db_settings
 
 def main():
 
-    if len(sys.argv) != 4:
-        raise ValueError("Usage: create_schema.py /path/to/credentials /path/to/database <light-quark description>")
+    if len(sys.argv) != 2:
+        raise ValueError(f"Usage: {sys.argv[0]} <path>")
     path = sys.argv[1]
-    database = sys.argv[2]
-    description = sys.argv[3]
-    if description not in ['1/27', '1/10', '1/5']:
-        raise ValueError("Expected light-quark description '1/27', '1/10', or '1/5'. Found", description)
 
     # database = sys.argv[2]
-    # database = "/home/wjay/dbs/allHISQ/a0.12/l4864f211b600m001907m05252m6382-allHISQ.sqlite"
+    database = "/home/wjay/dbs/allHISQ/a0.12/l4864f211b600m001907m05252m6382-allHISQ.sqlite"
     # database = "/home/wjay/dbs/allHISQ/a0.088/l6496f211b630m0012m0363m432-allHISQ-run3.sqlite"
 
     # Build database connections
-    with open(path) as ifile:
-        db_settings = yaml.load(ifile, yaml.SafeLoader)
+    # with open(path) as ifile:
+        # db_settings = json.load(ifile)
+        # db_settings = yaml.load(ifile, yaml.SafeLoader)
+
+
     sql = SQLWrapper(db_settings)
     sqlite = SQLWrapper({'database': database}, driver='sqlite3')
 

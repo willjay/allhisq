@@ -306,11 +306,12 @@ def get_form_factor_data(form_factor_id, engines, apply_alias=True, sanitize=Tru
     # Grab a list of necessary correlators, in particular identifying the
     # source and sink 2pt functions. This line gives a map from the full
     # basename to a name like 'source' or 'sink'.
-    aliases = alias.get_aliases(basenames)
+    aliases = alias.get_aliases(basenames) if apply_alias else None
     # Apply any further renaming, e.g., 'sink' --> 'heavy-light'
-    name_map = alias.apply_naming_convention(aliases)
+    name_map = alias.apply_naming_convention(aliases) if apply_alias else None
     data = {}
-    for basename in aliases:
+    adict = aliases if apply_alias else basenames
+    for basename in adict:
         key = name_map[basename] if apply_alias else basename
         try:
             data[key] = hdf5_cache.get_correlator(engines[ens_id], basename)
