@@ -28,18 +28,18 @@ LOGGER = logging.getLogger(__name__)
 # Previously it just worked...
 
 
-def adapt_numpy_int64(numpy_int64):
+def adapt_numpy_dtype(numpy_dtype):
     """
     Adapting numpy.int64 type to SQL-conform int type using psycopg extension,
     see [1]_ for more info.
     References:
     http://initd.org/psycopg/docs/advanced.html#adapting-new-python-types-to-sql-syntax
+    https://www.psycopg.org/docs/extensions.html  (AsIs)
     """
-    return AsIs(numpy_int64)
+    return AsIs(numpy_dtype)
 
-
-register_adapter(np.int64, adapt_numpy_int64)
-
+register_adapter(np.int64, adapt_numpy_dtype)
+register_adapter(np.float64, adapt_numpy_dtype)
 
 def reshape_params(params, nstates):
     """
@@ -804,6 +804,8 @@ def fetch_basenames(engine, form_factor):
     # 2pt correlators like 'P5-P5_RW_RW_d_d_m0.002426_m0.002426_p000'
     mother = "%_RW_RW_d_d_m{m_mother}_m{m_spectator}_p000%fine"
     daughter = "%_RW_RW_d_d_m{m_daughter}_m{m_spectator}_{momentum}%fine"
+    if form_factor['m_daughter'] < form_factor['m_spectator']:
+        daughter = "%_RW_RW_d_d_m{m_spectator}_m{m_daughter}_{momentum}%fine"
 
     # 3pt correlators like 'P5-P5_RW_RW_d_d_m0.002426_m0.002426_p000',
     corr3 = "%_{current}_T%_m{m_mother}_RW_RW_x_d_m{m_spectator}_m{m_daughter}_{momentum}%fine"
@@ -814,8 +816,8 @@ def fetch_basenames(engine, form_factor):
         'corr3': corr3.format(**form_factor)}
     queries = aiosql.from_path(abspath("sql/"), "sqlite3")
     with db.connection_scope(engine) as conn:
-        corrs = queries.get_correlator_names(conn, **params)
-
+        corrs = queries.postgres.get_correlator_names(conn, **params)
+    
     return np.squeeze(np.array(corrs))
 
 
